@@ -1,0 +1,17 @@
+name = "london_c4_spanning_tree"
+version = "0.1.0"
+defaultTargets = ["LondonC4"]
+
+[[require]]
+name = "erdos_projective_plane_c4"
+git = "https://github.com/Conrules/the-proof-of-the-erdos-conjecture-on-quadrilateral-free-graphs-of-projective-plane-order.git"
+rev = "3ceca8bca13276d9f3284bd05bf27c73d6a524ed"
+subDir = "lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "LondonC4"

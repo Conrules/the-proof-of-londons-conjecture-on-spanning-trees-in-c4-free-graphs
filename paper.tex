@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[margin=24mm,bottom=22mm]{geometry}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Proof of London's Conjecture on Spanning Trees in C4-Free Graphs},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}
+}
+\captionsetup{font=small,justification=justified,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{plain}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\refname}{References}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\begin{center}
+{\LARGE The Proof of London's Conjecture on Spanning Trees in \(C_4\)-Free\\
+Graphs\par}
+\vspace{1.2em}
+{\large Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1},
+Qirui Ying\textsuperscript{a,1}\par}
+\smallskip
+{\small \textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+\end{center}
+\footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+
+\section*{Abstract}
+In 2026, London conjectured that, for every prime power \(q\) and \(n=q^2+q+1\), the maximum
+number of spanning trees in an \(n\)-vertex \(C_4\)-free graph is \(n^{\frac{n-3}{2}}\) and that the graphs attaining
+this maximum are precisely the orthogonal polarity graphs of projective planes of order \(q\). In
+this paper, we prove this conjecture. Xu, Dong and Xu established it for every prime power
+except \(q=7,9,11,13\). Their theorem gives both the spanning-tree bound and its equality
+condition whenever the graph has at most \(\frac{q(q+1)^2}{2}\) edges. We establish this edge bound at
+the four remaining orders using the incidence-matrix argument from our companion paper on
+quadrilateral-free graphs.
+
+\noindent\textbf{Keywords:} Spanning tree, extremal graph theory, projective plane, polarity graph
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+Let \(\tau(G)\) denote the number of spanning trees of a finite simple graph \(G\). We call \(G\) \(C_4\)-free
+if it contains no cycle of length four as a subgraph. Write \(\st(n,C_4)\) for the maximum of \(\tau(G)\)
+over all connected \(C_4\)-free graphs on \(n\) vertices. A disconnected graph has no spanning tree, so
+allowing disconnected graphs gives the same maximum for \(n\ge 1\).
+
+At the orders \(n=q^2+q+1\), projective planes supply graphs with many edges and many
+spanning trees. A projective plane of order \(q\) has \(q^2+q+1\) points and as many lines. Each
+line contains \(q+1\) points, each point lies on \(q+1\) lines, any two distinct points determine
+one line, and any two distinct lines meet in one point. A polarity is an incidence-reversing
+involution interchanging points and lines. Denote the line corresponding to a point \(x\) by \(x^\perp\).
+The associated polarity graph joins two distinct points \(x,y\) if \(x\in y^\perp\), or equivalently \(y\in x^\perp\). A
+point \(x\) is absolute if \(x\in x^\perp\). Following London~\cite{Lon26}, we call a polarity orthogonal if it has
+exactly \(q+1\) absolute points.
+
+Brown~\cite{Bro66} and Erd\H{o}s, R\'enyi and S\'os~\cite{ERS66} used polarity graphs to construct dense
+\(C_4\)-free graphs. In February 2026 London~\cite{Lon26} asked whether the same graphs maximize the
+number of spanning trees. His calculation within the family of polarity graphs identified the
+proposed extremal value and the polarities that attain it.
+
+\begin{conjecture}[\cite{Lon26}]\label{conj:London}
+Let \(q\) be a prime power and let \(n=q^2+q+1\). Then \(\st(n,C_4)=n^{\frac{n-3}{2}}\).
+A graph attains this maximum if and only if it is isomorphic to an orthogonal polarity graph of
+a projective plane of order \(q\).
+\end{conjecture}
+
+In September 2026 Xu, Dong and Xu~\cite{XDX26} proved that both conclusions follow if every
+\(C_4\)-free graph on \(q^2+q+1\) vertices has at most \(\frac12 q(q+1)^2\) edges. Applying the edge bounds
+available from F\"uredi's work~\cite{Fur83,Fur96}, they obtained Conjecture~\ref{conj:London} for all prime powers
+except \(7,9,11,13\). The remaining difficulty was to control graphs with more edges than the
+proposed extremal graphs at these four orders. We prove that there are no such graphs.
+
+\begin{theorem}\label{thm:London}
+Conjecture~\ref{conj:London} holds for every prime power \(q\).
+\end{theorem}
+
+\section{A Sketch of the Proof}
+
+Fix an integer \(q\ge 2\), and put \(k=q+1\), \(n=q^2+q+1\) and \(m_q=\frac12 q(q+1)^2\). We use the
+following theorem of Xu, Dong and Xu to pass from an edge bound to a spanning-tree bound.
+Its equality characterization is essential, since a bound on the number of edges alone does not
+determine which graphs have the most spanning trees.
+
+\begin{theorem}[\cite{XDX26}]\label{thm:XDX}
+If \(G\) is a connected \(C_4\)-free graph on \(n\) vertices with \(\lvert E(G)\rvert\le m_q\),
+then \(\tau(G)\le n^{\frac{n-3}{2}}\). Equality holds if and only if \(G\) is an orthogonal polarity graph of a projective
+plane of order \(q\).
+\end{theorem}
+
+\begin{theorem}\label{thm:edge}
+Let \(q\ge 2\) be an integer. Every \(C_4\)-free graph on \(q^2+q+1\) vertices has at most
+\(\frac12 q(q+1)^2\) edges.
+\end{theorem}
+
+Section~\ref{sec:edge} proves Theorem~\ref{thm:edge}. Suppose that \(G\) has more than \(m_q\) edges. Two distinct
+vertices of \(G\) have at most one common neighbor, since two common neighbors would form a
+four-cycle with them. Counting pairs of neighbors first shows that every vertex has degree at
+most \(k\). The sum of the deficits \(k-d(v)\) is then at most \(k-2\). We complete the adjacency
+matrix on vertices of positive deficit to a symmetric incidence matrix in which two distinct rows
+meet in exactly one column. The geometry of these rows forces at least \(k\) diagonal ones. All
+diagonal ones must lie at vertices of positive deficit, of which there are at most \(k-2\).
+
+For a prime power \(q\), Section~\ref{sec:polarity} constructs an orthogonal polarity graph and calculates its
+number of spanning trees. These graphs attain the value in Theorem~\ref{thm:XDX}. We give the proof
+of Theorem~\ref{thm:London} after this construction.
+
+\section{Orthogonal Polarity Graphs and Their Spanning Trees}\label{sec:polarity}
+
+Let \(N\) be the matrix of a polarity on a projective plane of order \(q\). Index both rows and
+columns by points and put \(N_{xy}=1\) when \(y\in x^\perp\) and \(N_{xy}=0\) otherwise. Reciprocity of
+incidence gives \(N=N^{\mathsf T}\). Write \(\mathbf 1\) for the all-ones column vector, \(I\) for the identity matrix and
+\(J\) for the all-ones matrix of the appropriate order. Since each polar line contains \(k\) points and
+two distinct polar lines have one point in common,
+\[
+ N\mathbf 1=k\mathbf 1,\qquad N^2=qI+J.
+\]
+Obtain the simple graph \(G\) by setting the diagonal of \(N\) to zero. The common neighbors of any
+two vertices \(x,y\) belong to \(x^\perp\cap y^\perp\), so \(G\) is \(C_4\)-free. When \(x,y\) are distinct and nonadjacent,
+their lines meet at a point different from both \(x\) and \(y\). This gives a path of length two between
+them, so \(G\) is connected.
+
+Suppose the polarity is orthogonal. Its \(k\) absolute points give \(\tr(N)=k\), so \(\lvert E(G)\rvert=\frac{nk-k}{2}=
+m_q\). The degree of \(x\) in \(G\) is \(k-N_{xx}\). Subtracting the adjacency matrix of \(G\) from its diagonal
+degree matrix thus gives the Laplacian \(kI-N\). On \(\mathbf 1^\perp\), the identity \(N^2=qI+J\) gives \(N^2=qI\).
+As \(N\) is symmetric, its eigenvalues on this subspace are \(\sqrt q\) and \(-\sqrt q\). Their multiplicities
+both equal \(\frac{n-1}{2}\), because the eigenvalue on \(\mathbf 1\) is \(k\) and the trace of \(N\) is \(k\). By the matrix--tree
+theorem, the spanning-tree count is the product of the nonzero Laplacian eigenvalues divided
+by \(n\). Hence
+\begin{equation}\label{eq:tree-count}
+ \tau(G)=\frac1n\bigl((k-\sqrt q)(k+\sqrt q)\bigr)^{\frac{n-1}{2}}
+ =n^{\frac{n-3}{2}},
+\end{equation}
+where the last equality uses \(k^2-q=n\). This is London's calculation for the orthogonal
+case~\cite{Lon26}.
+
+To obtain an example for each prime power, take the plane \(\mathrm{PG}(2,q)\) whose points are
+the one-dimensional subspaces of \(\mathbb F_q^3\) and whose lines are the two-dimensional subspaces. A
+nondegenerate symmetric bilinear form \(b\) gives the polarity \([x]^\perp=\{[y]: b(x,y)=0\}\), where \([x]\)
+denotes the point spanned by \(x\ne0\). In odd characteristic take \(b(x,y)=x_0y_2+x_2y_0-2x_1y_1\).
+Its matrix has nonzero determinant, and its absolute points satisfy \(x_0x_2=x_1^2\). They are the \(q\)
+points \([1,t,t^2]\) with \(t\in\mathbb F_q\) and the point \([0,0,1]\). In characteristic two take
+\begin{equation}\label{eq:char-two}
+ b(x,y)=x_0y_0+x_1y_2+x_2y_1.
+\end{equation}
+The matrix of this form is invertible. Its absolute points satisfy \(x_0^2=0\), so they are precisely
+the \(q+1\) points of the line \(x_0=0\).
+
+Figure~\ref{fig:polarity} illustrates \eqref{eq:char-two} when \(q=2\). The point \(100\) is adjacent to each of the three
+absolute points. Each absolute point \(0ab\) has one further neighbor \(1ab\), and the three points \(1ab\)
+with \((a,b)\ne(0,0)\) form a triangle. Thus the seven-vertex graph has nine edges and, by \eqref{eq:tree-count},
+\(49\) spanning trees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:London}]
+Fix a prime power \(q\). By Theorem~\ref{thm:edge}, every connected \(C_4\)-free graph on
+\(n=q^2+q+1\) vertices satisfies the edge hypothesis of Theorem~\ref{thm:XDX}. The latter theorem
+gives the upper bound and identifies all graphs for which equality can hold. The construction
+above gives an orthogonal polarity graph for each \(q\), and \eqref{eq:tree-count} gives equality for every such
+graph.
+\end{proof}
+
+For the four previously unsettled values \(q=7,9,11,13\), the respective values of \(n\) are
+\(57,91,133,183\). The corresponding maxima are \(57^{27},91^{44},133^{65},183^{90}\).
+
+\clearpage
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[semithick, every node/.style={font=\small}]
+  \coordinate (v101) at (0,3.1);
+  \coordinate (v110) at (-2.4,0);
+  \coordinate (v111) at (2.4,0);
+  \coordinate (v100) at (0,1.05);
+  \coordinate (v001) at (0,2.09);
+  \coordinate (v010) at (-1.2,.525);
+  \coordinate (v011) at (1.2,.525);
+  \draw (v101) -- (v110) -- (v111) -- cycle
+        (v101) -- (v001) -- (v100)
+        (v110) -- (v010) -- (v100)
+        (v111) -- (v011) -- (v100);
+  \foreach \v in {101,110,111,100}
+    \fill (v\v) circle (2.4pt);
+  \foreach \v in {001,010,011}
+    \draw[fill=white] (v\v) circle (2.4pt);
+  \node[above] at (v101) {\(101\)};
+  \node[below] at (v110) {\(110\)};
+  \node[below] at (v111) {\(111\)};
+  \node[right] at (v100) {\(100\)};
+  \node[right] at (v001) {\(001\)};
+  \node[above] at (v010) {\(010\)};
+  \node[above] at (v011) {\(011\)};
+\end{tikzpicture}
+\caption{The orthogonal polarity graph on the seven nonzero vectors of \(\mathbb F_2^3\). A label \(abc\) denotes \([a,b,c]\).
+Open vertices are the absolute points. Two distinct vertices are joined exactly when the form in \eqref{eq:char-two} vanishes on them.}
+\label{fig:polarity}
+\end{figure}
+
+\section{The Edge Bound}\label{sec:edge}
+
+We give the edge-bound argument from our companion paper~\cite{QLY26} to make explicit how
+it applies at the four remaining orders. Suppose to the contrary that \(G\) is a \(C_4\)-free graph on
+\(n=q^2+q+1\) vertices, with \(e(G)=m_q+j\) edges for some integer \(j\ge1\). Throughout this
+section \(N(v)\) is the set of neighbors of \(v\), and \(d(v)=\lvert N(v)\rvert\). We repeatedly use the fact that
+two distinct vertices have at most one common neighbor.
+
+\subsection{Bounding the maximum degree}
+
+Suppose a vertex \(x\) has degree \(q+c\) with \(2\le c\le q^2\). Let \(F=V(G)\setminus N(x)\). For \(y\ne x\) put
+\(b_y=\lvert N(y)\cap F\rvert\). Since \(y\) has at most one neighbor in \(N(x)\),
+\[
+ \sum_{y\ne x}b_y\ge 2e(G)-(q+c)-(n-1)\ge q(n-1)-q-c+2.
+\]
+Each pair of vertices of \(F\) is counted at most once in \(\sum_{y\ne x}\binom{b_y}{2}\). For a nonnegative integer
+\(b\), the difference between \(\binom b2\) and \(\binom q2+(q-1)(b-q)\) equals \(\frac{(b-q)(b-q+1)}2\ge0\). Combining these
+bounds and using \(\lvert F\rvert=q^2+1-c\) gives the necessary inequality \(P(c)\ge0\), where
+\[
+ P(c)=(q^2+1-c)(q^2-c)-(n-1)q(q-1)+2(q-1)(q+c-2).
+\]
+The polynomial \(P\) is convex, and its values at the endpoints of \([2,q^2]\) are
+\[
+ P(2)=-2q+2<0,\qquad
+ P(q^2)=(q-1)\bigl(q(2-q)(q+1)-4\bigr)<0.
+\]
+Since a convex function on a closed interval is bounded above by the larger endpoint value,
+the inequality \(P(c)\ge0\) fails for every \(2\le c\le q^2\). Thus \(\Delta(G)\le k\). This argument refines the
+neighborhood count of F\"uredi~\cite{Fur83}.
+
+\subsection{Pairs of vertices of full degree}
+
+Let \(A\) be the adjacency matrix, let \(\mathbf 1\) be the all-ones vector, and put \(r=k\mathbf 1-A\mathbf 1\). Write
+\(S=\{u:r_u>0\}\), \(H=V(G)\setminus S\), \(s=\lvert S\rvert\), \(R=\sum_u r_u\) and \(\varepsilon=R-s\). Then
+\[
+ R=nk-2e(G)=k-2j,\qquad s=k-2j-\varepsilon\le k-2.
+\]
+Define \(B=J+qI-\diag(r)-A^2\). Its diagonal is zero, and for distinct \(u,v\) the entry
+\(B_{uv}\) is one if they have no common neighbor and zero otherwise. We call \(v\) a \(B\)-neighbor of
+\(u\) when \(B_{uv}=1\). Using \(A\mathbf 1=k\mathbf 1-r\) and \(k^2=n+q\) gives the first identity below. Using
+\([A,J]_{uv}=r_v-r_u\) gives the second, with \([A,B]=AB-BA\).
+\begin{equation}\label{eq:commutator}
+ B\mathbf 1=qr+Ar,\qquad [A,B]_{uv}=(1-A_{uv})(r_v-r_u).
+\end{equation}
+
+We show that \(B[H,H]=0\), where \(B[X,Y]\) denotes the submatrix with row set \(X\) and
+column set \(Y\). Assume there is a vertex \(u\in H\) with \(B_{uw}=1\) for some \(w\in H\), and put
+\(a_u=\lvert N(u)\cap S\rvert\). Every \(y\in N(u)\cap H\) has a neighbor in \(S\). Indeed, otherwise the \(y\)-row of
+\(B\) would be zero by \eqref{eq:commutator}, and \(0=(BA)_{yw}=(AB)_{yw}\ge A_{yu}B_{uw}=1\). The sets \(N(y)\cap S\) for
+\(y\in N(u)\cap H\) are pairwise disjoint. A repeated vertex would share two common neighbors with
+\(u\). Thus at least \(k-a_u\) points of \(S\) have a common neighbor with \(u\), and the \(u\)-row of \(B\) has at
+most \(s-k+a_u\) ones in \(S\). Its full row sum is \((Ar)_u\ge a_u\). Consequently,
+\begin{equation}\label{eq:row}
+ \sum_{w\in H}B_{uw}\ge k-s\ge2\qquad\text{and}\qquad a_u\ge k-s.
+\end{equation}
+The second inequality in \eqref{eq:row} also follows directly from \(k-a_u\le s\). Both inequalities hold
+for every vertex of \(H\) whose \(B\)-row has a one in \(H\).
+
+Let \(Y_u\) consist of the vertices \(y\in N(u)\cap H\) for which \(N(y)\cap S\) is a singleton whose unique
+vertex has deficit one. Among the \(k-a_u\) disjoint nonempty sets \(N(y)\cap S\), at least \(2(k-a_u)-s\)
+are singletons. There are at most \(\varepsilon\) vertices of \(S\) with deficit at least two. It follows that
+\begin{equation}\label{eq:lower}
+ \lvert Y_u\rvert\ge 2(k-a_u)-s-\varepsilon=k+2j-2a_u.
+\end{equation}
+For \(y\in Y_u\), \eqref{eq:commutator} gives \(B\)-row sum one. The sole \(B\)-neighbor \(p_y\) belongs to \(S\). If it belonged
+to \(H\), \eqref{eq:row} applied to \(y\) would give \(\lvert N(y)\cap S\rvert\ge2\). For each \(w\in H\) with \(B_{uw}=1\),
+\[
+ 1\le(AB)_{yw}=(BA)_{yw}=A_{p_yw}.
+\]
+There are at least two such vertices \(w\) by \eqref{eq:row}, and any two of them have at most one
+common neighbor. Thus, if \(Y_u\) is nonempty, all \(p_y\) equal a single point \(p\). If \(p\) were adjacent to
+\(u\), then \(p\) would be a common neighbor of \(u\) and \(w\), contrary to \(B_{uw}=1\). Thus \(p\) is not adjacent
+to \(u\). Hence \eqref{eq:commutator} gives
+\begin{equation}\label{eq:upper}
+ \lvert Y_u\rvert\le(AB)_{up}=(BA)_{up}+r_p\le(Ar)_u+r_p\le a_u+1+\varepsilon.
+\end{equation}
+Indeed, \((BA)_{up}\le\sum_z B_{uz}=(Ar)_u\) by \eqref{eq:commutator}. In the last inequality the excesses over one in
+\(N(u)\cap S\) and at \(p\) are disjoint portions of \(\varepsilon\). The bound \(\lvert Y_u\rvert\le a_u+1+\varepsilon\) also holds if \(Y_u\) is
+empty. Equations \eqref{eq:lower}--\eqref{eq:upper} imply \(3a_u\ge k+2j-1-\varepsilon\) for every \(u\) under consideration.
+
+Now choose two distinct \(B\)-neighbors \(v,w\in H\) of \(u\). Both \(N(v)\cap S\) and \(N(w)\cap S\) are
+disjoint from \(N(u)\cap S\), and they overlap in at most one point. Thus \(a_u+a_v+a_w\le s+1\). The
+three lower bounds give
+\[
+ k+2j-1-\varepsilon\le a_u+a_v+a_w\le s+1=k-2j-\varepsilon+1,
+\]
+which is impossible for \(j\ge1\). We conclude that \(B[H,H]=0\).
+
+\subsection{Completing an integer incidence matrix}
+
+Put \(V=A[H,S]\) and \(P=B[H,S]\). We first show that the rows of \(V\) generate \(\mathbb Z^s\) by
+integer linear combinations. Let \(T\subseteq S\) be any nonempty coordinate set of size \(t\). Suppose,
+toward a contradiction, that no row of \(V\) contains exactly one entry equal to one in \(T\). For
+each vertex \(z\), set \(h_z=\lvert N(z)\cap T\rvert\). For \(z\in H\) we have \(h_z\le h_z(h_z-1)\) because \(h_z\) is either
+zero or at least two. Counting ordered pairs of vertices in \(T\) by their common neighbor yields
+\(\sum_z h_z(h_z-1)\le t(t-1)\). Therefore
+\[
+\begin{aligned}
+ \sum_{p\in T}d(p)&=\sum_{z\in H}h_z+\sum_{z\in S}h_z\\
+ &\le t(t-1)+\sum_{z\in S}(2h_z-h_z^2)\\
+ &\le t(t-1)+s.
+\end{aligned}
+\]
+On the other hand, \(\sum_{p\in T}d(p)=tk-\sum_{p\in T}r_p\) and \(\sum_{p\in T}r_p\le R-(s-t)\). Combining
+the bounds gives \(t(k-t)\le R\). For \(1\le t\le s\le k-2\) one has \(t(k-t)\ge k-1>R\), a
+contradiction. Thus every nonempty \(T\) admits a row with exactly one one in \(T\). Starting with
+\(T=S\), remove the coordinate selected by such a row at each step. Subtracting the previously
+generated standard basis vectors from that row yields the standard basis vector at the selected
+coordinate. This generates all of \(\mathbb Z^s\), and \(V\) has full column rank.
+
+Assume first \(s>0\). Since \(B[H,H]=0\), the \(H\times H\) block of \eqref{eq:commutator} gives \(VP^{\mathsf T}=PV^{\mathsf T}\). If
+\(V^{\mathsf T}u=0\), this identity gives \(VP^{\mathsf T}u=0\), hence \(P^{\mathsf T}u=0\). Therefore the column space of \(P\) is
+contained in that of \(V\), so \(P=VD\) for a real \(s\times s\) matrix \(D\). The identity \(V(D^{\mathsf T}-D)V^{\mathsf T}=0\)
+and full column rank imply that \(D\) is symmetric. As each standard basis row of \(\mathbb Z^s\) is an integer
+combination of rows of \(V\), each row of \(D\) is the same integer combination of rows of \(P\). Thus
+\(D\) is integral. The \(H\)-rows of the row-sum identity in \eqref{eq:commutator} give \(P\mathbf 1=V(r|_S)\), so \(D\mathbf 1=r|_S\).
+
+Define \(M\) by adding \(D\) to the \(S\times S\) block of \(A\). It is symmetric and integral, and \(M\mathbf 1=k\mathbf 1\).
+The \(H\times H\) block of \(M^2\) equals that of \(A^2\), and the \(H\times S\) block equals the corresponding block
+of \(A^2\) plus \(VD=P\). By the definition of \(B\), these blocks are the corresponding blocks of \(qI+J\).
+Hence \(E=M^2-qI-J\) is supported on \(S\times S\). It commutes with \(M\) because \(M\mathbf 1=k\mathbf 1\) and \(M\)
+is symmetric. The \(H\times S\) block of \([M,E]=0\) is \(VE[S,S]=0\). Full column rank yields \(E=0\).
+If \(s=0\), take \(M=A\). In that case \(B[H,H]=0\) gives \(M^2=qI+J\) directly.
+
+In both cases \(M\mathbf 1=k\mathbf 1\) and \(M^2=qI+J\). The entries in each row sum to \(k\), and their
+squares also sum to \(k\). Each integer \(a\) satisfies \(a^2-a\ge0\), so all entries of \(M\) are zero or one.
+Its rows are lines of size \(k\), two distinct lines meet in one point, and each pair of distinct points
+lies on one line. Symmetry identifies each vertex label with its polar line and makes incidence
+reciprocal. We next use only these incidence properties to bound the number of absolute points,
+that is, the diagonal sum of \(M\).
+
+\subsection{Counting absolute points}
+
+Two distinct absolute points cannot lie on each other's polar lines because those lines would
+share both points. Hence the polar line of each absolute point contains exactly one absolute
+point. The point corresponding to a line under the polarity is called its pole. For a nonabsolute
+point \(v\), there is an involution of its polar line \(v^\perp\) given by
+\[
+ u\longmapsto u^\perp\cap v^\perp.
+\]
+The two lines are distinct since \(u\in v^\perp\) and \(v\notin v^\perp\). If their intersection is \(w\), then \(w\in u^\perp\)
+implies \(u\in w^\perp\). Thus \(u\) is the intersection of \(w^\perp\) and \(v^\perp\), which proves that the map sends \(w\)
+back to \(u\). It fixes \(u\) precisely when \(u\in u^\perp\).
+
+If \(q\) is even, every line has odd cardinality. On the polar line of a nonabsolute point,
+the involution pairs all its nonfixed points. At least one point therefore remains fixed and is
+absolute. The polar line of an absolute point already contains that point. Hence every line
+contains an absolute point. Some point is nonabsolute, since if all points were absolute, mutual
+nonincidence would force \(M=I\). The \(q+1\) lines through a nonabsolute point meet pairwise
+only there, giving at least \(q+1\) distinct absolute points.
+
+If \(q\) is odd, the identity \(M^2=qI+J\) gives \(\tr(M)=k+d\sqrt q\) for an integer \(d\) by restricting
+\(M\) to \(\mathbf 1^\perp\). If \(q\) is not a square, this integer trace equals \(k\). If \(q\) is a square, the trace is nonzero
+because \(k=q+1\) is not divisible by \(\sqrt q\). Take an absolute point \(x\). Each of the \(q\) other lines
+through \(x\) differs from \(x^\perp\) and has a nonabsolute pole, since an absolute pole would be the
+only absolute point on its line. The involution on each such line has an even number of fixed
+points because the line has even cardinality. Each line already contains \(x\), so it contains at
+least one further absolute point. These further points are distinct because the lines through \(x\)
+meet pairwise only at \(x\). Thus there are at least \(q+1\) absolute points in this case as well. We
+have proved \(\tr(M)\ge k\). But \(M\) agrees with the adjacency matrix \(A\) on the diagonal outside \(S\),
+and \(A\) has zero diagonal. All its diagonal ones therefore lie in \(S\), so \(\tr(M)\le s\le k-2\). This
+contradiction completes the proof of Theorem~\ref{thm:edge}.
+
+\clearpage
+\section*{Acknowledgement}
+
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+
+We used ChatGPT to assist with the exploration of some proof strategies and calculations
+and with auxiliary tasks, including improving the organization and clarity of the manuscript
+and addressing some possible inconsistencies or gaps.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{QLY26}
+
+\bibitem[Bro66]{Bro66}
+W. G. Brown, On graphs that do not contain a Thomsen graph,
+\emph{Canadian Mathematical Bulletin} \textbf{9} (1966), 281--285.
+\href{https://doi.org/10.4153/CMB-1966-036-2}{doi:10.4153/CMB-1966-036-2}.
+
+\bibitem[ERS66]{ERS66}
+P. Erd\H{o}s, A. R\'enyi and V. T. S\'os, On a problem of graph theory,
+\emph{Studia Scientiarum Mathematicarum Hungarica} \textbf{1} (1966), 215--235.
+
+\bibitem[F\"ur83]{Fur83}
+Z. F\"uredi, Graphs without quadrilaterals,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{34} (1983), 187--190.
+
+\bibitem[F\"ur96]{Fur96}
+Z. F\"uredi, On the number of edges of quadrilateral-free graphs,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{68} (1996), 1--6.
+
+\bibitem[Lon26]{Lon26}
+A. London, Spanning-tree extremality in \(C_4\)-free graphs,
+\href{https://arxiv.org/abs/2602.21639}{arXiv:2602.21639} (2026).
+
+\bibitem[XDX26]{XDX26}
+S. Xu, F. Dong and K. Xu, A Tur\'an-type extremal problem for the number of spanning trees
+in \(C_4\)-free graphs, \href{https://arxiv.org/abs/2609.34616}{arXiv:2609.34616} (2026).
+
+\bibitem[QLY26]{QLY26}
+C. Qiao, Z. Lu and Q. Ying, The Proof of the Erd\H{o}s Conjecture on Quadrilateral-Free Graphs
+of Projective-Plane Order, companion manuscript (2026).
+
+\end{thebibliography}
+
+\end{document}
